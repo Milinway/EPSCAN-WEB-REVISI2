@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}EPSCAN Pediatric System{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <img class="hero-photo" src="{{ url_for('static', filename='images/hero-mri.png') }}" alt="Pemeriksaan MRI pada pasien anak">
+  <div class="hero-wash" aria-hidden="true"></div>
+  <div class="shell hero-inner">
+    <div class="hero-copy">
+      <span class="kicker">PEDIATRIC NEURO SCREENING</span>
+      <h1>EPSCAN PEDIATRIC<br>SYSTEM</h1>
+      <p>Membantu mengenali pola dari pemeriksaan MRI otak dan EEG dengan dukungan teknologi AI.</p>
+      <small>Helping us understand a child's brain, more clearly.</small>
+      <a class="button" href="{{ url_for('examination.examination_page') }}">Mulai Pemeriksaan</a>
+    </div>
+
+    <div class="hero-capabilities" aria-label="Kemampuan utama EPSCAN">
+      <article>
+        <img src="{{ url_for('static', filename='images/icon-brain.png') }}" alt="" aria-hidden="true">
+        <div><strong>Pencitraan MRI</strong><span>Melihat struktur otak secara detail.</span></div>
+      </article>
+      <article>
+        <img src="{{ url_for('static', filename='images/icon-eeg.png') }}" alt="" aria-hidden="true">
+        <div><strong>Sinyal EEG</strong><span>Merekam aktivitas listrik otak.</span></div>
+      </article>
+      <article>
+        <img src="{{ url_for('static', filename='images/icon-ai.png') }}" alt="" aria-hidden="true">
+        <div><strong>AI Analysis</strong><span>Membantu membaca pola dari data.</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="dual-system section-block">
+  <div class="shell dual-grid">
+    <div class="dual-copy">
+      <span class="kicker">DUA MODALITAS, SATU SISTEM</span>
+      <h2>Dua sumber informasi untuk mendukung proses screening.</h2>
+      <p>EPSCAN menyediakan jalur analisis MRI dan EEG yang terpisah. Pengguna memilih modalitas yang tersedia, lalu sistem memproses data melalui pipeline yang sesuai.</p>
+      <a class="button button-compact" href="{{ url_for('main.guide') }}#cara-kerja">Pelajari Cara Kerja <span>→</span></a>
+    </div>
+
+    <div class="modality-carousel" data-carousel aria-label="Contoh modalitas MRI dan EEG">
+      <figure class="modality-slide is-active" data-carousel-slide>
+        <img src="{{ url_for('static', filename='images/mri-slices.png') }}" alt="Contoh rangkaian citra MRI otak">
+        <figcaption>CITRA MRI</figcaption>
+      </figure>
+      <figure class="modality-slide" data-carousel-slide>
+        <img src="{{ url_for('static', filename='images/eeg-system.png') }}" alt="Ilustrasi perekaman sinyal EEG">
+        <figcaption>EEG</figcaption>
+      </figure>
+      <div class="carousel-dots" aria-label="Pilih slide">
+        <button class="is-active" type="button" data-carousel-dot="0" aria-label="Tampilkan MRI"></button>
+        <button type="button" data-carousel-dot="1" aria-label="Tampilkan EEG"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why-section section-block">
+  <div class="shell why-grid">
+    <div class="why-title">
+      <span class="kicker">MENGAPA</span>
+      <h2>EPSCAN?</h2>
+    </div>
+    <div class="why-items">
+      <article>
+        <span class="line-icon" aria-hidden="true">✓</span>
+        <div><strong>Alur Terstruktur</strong><p>Status backend dan alur pemrosesan ditampilkan secara jelas untuk mendukung evaluasi.</p></div>
+      </article>
+      <article>
+        <span class="line-icon" aria-hidden="true">＋</span>
+        <div><strong>Bersama tenaga Kesehatan</strong><p>Hasil perlu dikonsultasikan dengan tenaga kesehatan.</p></div>
+      </article>
+      <article>
+        <span class="line-icon" aria-hidden="true">◎</span>
+        <div><strong>Fokus pada Anak</strong><p>Dirancang untuk membantu evaluasi kesehatan anak.</p></div>
+      </article>
+      <article>
+        <span class="line-icon" aria-hidden="true">i</span>
+        <div><strong>Informasi Awal</strong><p>Hasil EPSCAN bukan diagnosis, namun informasi pendukung.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="quick-links section-block">
+  <div class="shell quick-grid">
+    <a class="quick-card" href="{{ url_for('main.guide') }}#cara-kerja">
+      <div><h3>Cara Kerja EPSCAN</h3><p>Pahami alur EPSCAN secara sederhana.</p><span>Pelajari Cara Kerja →</span></div>
+      <img src="{{ url_for('static', filename='images/icon-brain.png') }}" alt="" aria-hidden="true">
+    </a>
+    <a class="quick-card" href="{{ url_for('main.guide') }}#arsitektur">
+      <div><h3>Arsitektur EPSCAN</h3><p>Pelajari teknologi di balik EPSCAN.</p><span>Pelajari Arsitektur →</span></div>
+      <img src="{{ url_for('static', filename='images/icon-ai.png') }}" alt="" aria-hidden="true">
+    </a>
+  </div>
+</section>
+{% endblock %}

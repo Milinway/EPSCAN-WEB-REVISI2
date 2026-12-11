@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Edukasi Kejang Anak | EPSCAN{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/edukasi.css') }}">{% endblock %}
+{% block content %}
+<section class="education-hero section-block">
+  <div class="shell education-shell">
+    <div class="section-title">
+      <span class="kicker">EDUKASI</span>
+      <h1>Apa yang Harus Dilakukan<br><em>Saat Anak Kejang?</em></h1>
+      <p>Informasi umum untuk membantu orang tua atau pendamping merespons dengan tenang dan mencari bantuan ketika diperlukan.</p>
+    </div>
+
+    <div class="response-grid">
+      <article class="response-card">
+        <span class="step-number">01</span>
+        <div><h2>Tetap Tenang</h2><p>Jaga suasana tetap tenang dan perhatikan keadaan anak agar informasi penting dapat disampaikan kepada tenaga kesehatan.</p></div>
+        <span class="edu-icon" aria-hidden="true">◔</span>
+      </article>
+      <article class="response-card">
+        <span class="step-number">02</span>
+        <div><h2>Amankan Anak</h2><p>Jauhkan benda berbahaya di sekitar dan tempatkan anak pada area yang aman.</p></div>
+        <span class="edu-icon" aria-hidden="true">⌂</span>
+      </article>
+      <article class="response-card">
+        <span class="step-number">03</span>
+        <div><h2>Catat Waktunya</h2><p>Perhatikan kapan kejadian dimulai dan berhenti. Informasi durasi berguna saat berbicara dengan tenaga kesehatan.</p></div>
+        <span class="edu-icon" aria-hidden="true">◷</span>
+      </article>
+      <article class="response-card">
+        <span class="step-number">04</span>
+        <div><h2>Temani Sampai Selesai</h2><p>Tetap bersama anak dan perhatikan pernapasan serta kondisinya sampai kejadian selesai.</p></div>
+        <span class="edu-icon" aria-hidden="true">♡</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="education-safety section-block">
+  <div class="shell safety-grid">
+    <article class="avoid-card">
+      <h2>Yang <em>JANGAN</em> Dilakukan</h2>
+      <ul>
+        <li><span>⊘</span>Jangan memasukkan benda apa pun ke dalam mulut anak.</li>
+        <li><span>✋</span>Jangan menahan gerakan tubuh anak secara paksa.</li>
+        <li><span>◫</span>Jangan memberi makanan atau minuman sampai anak benar-benar sadar dan aman untuk menelan.</li>
+      </ul>
+    </article>
+    <article class="help-card">
+      <h2>Kapan harus mencari bantuan?</h2>
+      <p>Segera cari pertolongan medis bila kondisi tampak serius, berlangsung lama, terjadi berulang tanpa pulih, anak kesulitan bernapas, mengalami cedera, atau ini merupakan kejadian pertama.</p>
+      <div class="help-points">
+        <span>◷ Durasi berkepanjangan</span>
+        <span>↻ Berulang tanpa pulih</span>
+        <span>♨ Kesulitan bernapas</span>
+        <span>＋ Cedera saat kejadian</span>
+        <span>! Kejadian pertama</span>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

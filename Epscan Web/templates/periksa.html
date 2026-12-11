@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block title %}Periksa EPSCAN{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/periksa.css') }}">{% endblock %}
+{% block content %}
+<section class="examination-page section-block">
+  <div class="shell exam-shell">
+    <div class="section-title centered exam-title">
+      <span class="kicker">PERIKSA EPSCAN</span>
+      <h1>{{ 'Hasil Analisis ' ~ result.modality|upper if result else 'Pilih modalitas pemeriksaan.' }}</h1>
+      <p>{{ 'Tinjau hasil sebagai informasi pendukung, bukan diagnosis.' if result else 'MRI dan EEG memiliki jalur input dan analisis yang terpisah.' }}</p>
+    </div>
+
+    {% if errors %}
+      <div class="form-alert" role="alert">
+        <strong>Ada data yang perlu diperbaiki.</strong>
+        <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+      </div>
+    {% endif %}
+
+    {% if result %}
+      <article class="analysis-result">
+        <div class="result-top">
+          <div>
+            <span class="result-mode {{ 'is-model' if result.mode == 'model' else 'is-prototype' }}">{{ 'MODEL AKTIF' if result.mode == 'model' else 'MODE PROTOTIPE' }}</span>
+            <span class="result-modality">ANALISIS {{ result.modality|upper }}</span>
+            <h2>{{ result.status_label }}</h2>
+            <p>{{ result.interpretation }}</p>
+          </div>
+          <div class="score-dial" style="--score: {{ result.indication_score }}">
+            <strong>{{ result.indication_score }}%</strong><span>skor pola sistem</span>
+          </div>
+        </div>
+        <div class="result-details">
+          <div><span>Input</span><strong>{{ result.input_summary }}</strong></div>
+          <div><span>Pipeline</span><strong>{{ result.pipeline_summary }}</strong></div>
+          <div><span>Detail</span><strong>{{ result.secondary_summary }}</strong></div>
+          <div><span>Backend</span><strong>{{ result.backend_name }}</strong></div>
+        </div>
+        <div class="result-note"><strong>Catatan:</strong> {{ result.model_message }} Hasil EPSCAN tidak menggantikan evaluasi tenaga kesehatan.</div>
+        <div class="result-actions">
+          <a class="button" href="{{ url_for('examination.examination_page') }}">Pemeriksaan Baru</a>
+          <a class="button secondary-button" href="{{ url_for('main.guide') }}">Baca Panduan</a>
+        </div>
+      </article>
+    {% else %}
+      <form class="exam-form" method="post" enctype="multipart/form-data" novalidate data-exam-form>
+        <section class="exam-card patient-card">
+          <div class="card-heading"><span>1</span><h2>Data Pemeriksaan</h2></div>
+          <div class="patient-grid">
+            <label><span>ID Pasien</span><input name="patient_id" maxlength="80" value="{{ form_data.patient_id if form_data else '' }}" placeholder="Contoh: Pasien-001" required></label>
+            <label><span>Usia (Tahun)</span><input name="age" type="number" min="0" max="18" value="{{ form_data.age if form_data else '' }}" placeholder="Contoh: 10" required></label>
+            <label><span>Jenis Kelamin</span>
+              {% set selected_sex = form_data.sex if form_data else 'Tidak disebutkan' %}
+              <select name="sex" required>
+                <option value="Tidak disebutkan" {{ 'selected' if selected_sex == 'Tidak disebutkan' else '' }}>Pilih jenis kelamin</option>
+                <option value="Perempuan" {{ 'selected' if selected_sex == 'Perempuan' else '' }}>Perempuan</option>
+                <option value="Laki-laki" {{ 'selected' if selected_sex == 'Laki-laki' else '' }}>Laki-laki</option>
+              </select>
+            </label>
+            <label><span>Tipe kejang yang teramati</span>
+              {% set seizure = form_data.seizure_type if form_data else 'Belum diketahui' %}
+              <select name="seizure_type">
+                <option {{ 'selected' if seizure == 'Belum diketahui' else '' }}>Belum diketahui</option>
+                <option {{ 'selected' if seizure == 'Fokal' else '' }}>Fokal</option>
+                <option {{ 'selected' if seizure == 'General' else '' }}>General</option>
+                <option {{ 'selected' if seizure == 'Lainnya' else '' }}>Lainnya</option>
+              </select>
+            </label>
+            <label class="notes-field"><span>Keterangan gejala / kejang</span><textarea name="notes" maxlength="500" placeholder="Tuliskan gejala atau keterangan yang teramati...">{{ form_data.notes if form_data else '' }}</textarea></label>
+          </div>
+          <p class="privacy-hint">Data formulir dipakai untuk request saat ini dan tidak disimpan ke database prototype.</p>
+        </section>
+
+        <section class="exam-card modality-card">
+          <div class="card-heading"><span>2</span><h2>Pilih Modalitas Pemeriksaan</h2></div>
+          <div class="modality-options" data-modality-options>
+            <label class="modality-option {{ 'is-selected' if active_modality != 'eeg' else '' }}" data-modality-card="mri">
+              <input type="radio" name="modality" value="mri" {{ 'checked' if active_modality != 'eeg' else '' }}>
+              <span class="radio-ui"></span>
+              <span class="modality-icon"><img src="{{ url_for('static', filename='images/icon-mri.png') }}" alt=""></span>
+              <span><strong>MRI Otak</strong><small>Analisis citra MRI otak untuk mengenali pola struktural.</small><em>Rekomendasi: JPG / JPEG / PNG</em></span>
+            </label>
+            <label class="modality-option {{ 'is-selected' if active_modality == 'eeg' else '' }}" data-modality-card="eeg">
+              <input type="radio" name="modality" value="eeg" {{ 'checked' if active_modality == 'eeg' else '' }}>
+              <span class="radio-ui"></span>
+              <span class="modality-icon"><img src="{{ url_for('static', filename='images/icon-eeg.png') }}" alt=""></span>
+              <span><strong>EEG</strong><small>Analisis sinyal EEG melalui representasi spectrogram.</small><em>Rekomendasi: CSV / EDF / TXT</em></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="exam-card upload-card" data-upload-panel="mri" {% if active_modality == 'eeg' %}hidden{% endif %}>
+          <div class="card-heading"><span>3A</span><h2>Upload Citra MRI</h2></div>
+          <div class="upload-layout">
+            <label class="drop-zone" data-upload-zone="mri">
+              <input name="mri" type="file" accept=".png,.jpg,.jpeg,image/png,image/jpeg" data-file-input>
+              <span class="upload-cloud">↥</span><strong>Seret & lepas file MRI di sini</strong><span>atau klik untuk memilih file</span><small>Format: JPG, JPEG, PNG. Maks. 10 MB</small>
+            </label>
+            <div class="selected-file" data-file-summary="mri">
+              <span class="file-label">File yang dipilih</span>
+              <div class="file-row"><span class="file-icon">▧</span><div><strong data-file-name>Belum ada file</strong><small data-file-size>Pilih citra MRI untuk memulai.</small></div></div>
+              <img class="mri-preview" data-mri-preview alt="Pratinjau citra MRI" hidden>
+              <button class="button analyze-btn" type="submit">Mulai Analisis MRI</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="exam-card upload-card" data-upload-panel="eeg" {% if active_modality != 'eeg' %}hidden{% endif %}>
+          <div class="card-heading"><span>3B</span><h2>Upload Data EEG</h2></div>
+          <div class="upload-layout">
+            <label class="drop-zone" data-upload-zone="eeg">
+              <input name="eeg" type="file" accept=".csv,.txt,.edf,text/csv,text/plain" data-file-input>
+              <span class="upload-cloud">↥</span><strong>Seret & lepas file EEG di sini</strong><span>atau klik untuk memilih file</span><small>Format: CSV, EDF, TXT. Maks. 10 MB</small>
+            </label>
+            <div class="selected-file" data-file-summary="eeg">
+              <span class="file-label">File yang dipilih</span>
+              <div class="file-row"><span class="file-icon">∿</span><div><strong data-file-name>Belum ada file</strong><small data-file-size>Pilih data EEG untuk memulai.</small></div></div>
+              <div class="signal-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <button class="button analyze-btn" type="submit">Mulai Analisis EEG</button>
+            </div>
+          </div>
+        </section>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/examination.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,25 @@
+.education-hero { background: #f2f5ff; overflow: hidden; }
+.education-hero::before, .education-hero::after { content: ""; position: absolute; width: 230px; height: 230px; background-image: radial-gradient(#6f98ee 2px, transparent 2px); background-size: 17px 17px; opacity: .45; }
+.education-hero::before { right: -50px; top: 20px; }
+.education-hero::after { left: -50px; bottom: -70px; }
+.education-shell { position: relative; z-index: 2; }
+.response-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.response-card { min-height: 205px; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 18px; padding: 28px 30px; border-radius: 24px; background: white; box-shadow: var(--shadow-soft); }
+.step-number { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-600); color: white; font-weight: 900; font-size: 1.05rem; }
+.response-card h2 { margin: 7px 0 10px; font-size: 1.45rem; color: var(--navy-900); }
+.response-card p { margin: 0; color: #475574; font-size: .93rem; }
+.edu-icon { align-self: end; font-size: 4.6rem; line-height: 1; color: #3b73d8; opacity: .82; }
+.education-safety { background: white; }
+.safety-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; }
+.avoid-card, .help-card { border-radius: 24px; padding: 32px 34px; background: var(--pink-100); }
+.avoid-card h2, .help-card h2 { margin: 0 0 20px; color: var(--navy-900); }
+.avoid-card h2 em { color: var(--pink-500); font-style: normal; }
+.avoid-card ul { list-style: none; padding: 0; margin: 0; }
+.avoid-card li { display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid #f5c9da; color: #473550; }
+.avoid-card li:last-child { border-bottom: 0; }
+.avoid-card li span { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; border: 2px solid var(--pink-500); border-radius: 50%; color: var(--pink-500); font-weight: 900; }
+.help-card p { color: #58465d; }
+.help-points { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-top: 24px; }
+.help-points span { padding-top: 12px; border-top: 1px solid #f2bfd2; color: #49384d; font-weight: 700; }
+@media (max-width: 820px) { .response-grid, .safety-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .response-card { grid-template-columns: auto 1fr; padding: 22px; } .edu-icon { grid-column: 2; font-size: 3rem; } .help-points { grid-template-columns: 1fr; } }

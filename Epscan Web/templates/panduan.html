@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Panduan Penggunaan | EPSCAN{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/panduan.css') }}">{% endblock %}
+{% block content %}
+<section class="guide-steps section-block" id="langkah">
+  <div class="shell guide-shell">
+    <div class="section-title centered">
+      <span class="kicker">PANDUAN PENGGUNAAN EPSCAN</span>
+      <h1>Gunakan EPSCAN dengan aman, tepat, dan mudah dipahami.</h1>
+    </div>
+
+    <div class="accordion" data-accordion>
+      <article class="accordion-item is-open">
+        <button type="button" aria-expanded="true" data-accordion-trigger>
+          <span class="accordion-number">1</span><strong>Pastikan Data Pemeriksaan Siap</strong><span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-panel" data-accordion-panel><p>Pastikan data MRI dan/atau EEG tersedia, terbaca, dan sesuai dengan pemeriksaan anak. Gunakan data yang memang diizinkan untuk diproses.</p></div>
+      </article>
+      <article class="accordion-item">
+        <button type="button" aria-expanded="false" data-accordion-trigger>
+          <span class="accordion-number">2</span><strong>Masukkan Data ke EPSCAN</strong><span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-panel" data-accordion-panel><p>Masukkan data pemeriksaan melalui halaman Periksa. MRI dan EEG memiliki input serta tombol analisis yang terpisah.</p></div>
+      </article>
+      <article class="accordion-item">
+        <button type="button" aria-expanded="false" data-accordion-trigger>
+          <span class="accordion-number">3</span><strong>Analisis MRI atau EEG</strong><span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-panel" data-accordion-panel><p>Pilih modalitas yang tersedia. EPSCAN memproses MRI dan EEG secara independen menggunakan pipeline yang sesuai dengan jenis data.</p></div>
+      </article>
+      <article class="accordion-item">
+        <button type="button" aria-expanded="false" data-accordion-trigger>
+          <span class="accordion-number">4</span><strong>Lihat Hasil Analisis</strong><span class="accordion-arrow">▾</span>
+        </button>
+        <div class="accordion-panel" data-accordion-panel><p>Hasil ditampilkan sebagai informasi visual dan klasifikasi pola sistem. Hasil EPSCAN bukan diagnosis dan perlu ditinjau bersama tenaga kesehatan.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how-section section-block" id="cara-kerja">
+  <div class="shell">
+    <div class="section-title compact">
+      <span class="kicker">BAGAIMANA EPSCAN BEKERJA?</span>
+      <h2>Alur sederhana dari input sampai informasi hasil.</h2>
+      <p>Setiap modalitas dianalisis secara terpisah sehingga pipeline MRI tidak bergantung pada input EEG, dan sebaliknya.</p>
+    </div>
+
+    <div class="how-list">
+      <article class="how-card">
+        <div><h3>Input Modalitas</h3><p>Pengguna memilih MRI atau EEG sesuai data pemeriksaan yang tersedia.</p></div>
+        <img src="{{ url_for('static', filename='images/mri-eeg-combined.png') }}" alt="Ilustrasi MRI dan sinyal EEG">
+      </article>
+      <article class="how-card reverse">
+        <img src="{{ url_for('static', filename='images/brain-network.png') }}" alt="Ilustrasi jaringan pemrosesan AI">
+        <div><h3>Analisis Model</h3><p>MRI disiapkan untuk jalur ResNet-50 + CBAM. EEG dibentuk menjadi spectrogram untuk jalur klasifikasi sinyal.</p></div>
+      </article>
+      <article class="how-card">
+        <div><h3>Visualisasi dan Klasifikasi</h3><p>Sistem menghasilkan skor pola dan label pendukung yang selalu disertai status backend.</p></div>
+        <img src="{{ url_for('static', filename='images/brain-heatmap.png') }}" alt="Visualisasi pola pada citra otak">
+      </article>
+      <article class="how-card reverse">
+        <img src="{{ url_for('static', filename='images/doctor-consultation.png') }}" alt="Konsultasi dengan tenaga kesehatan">
+        <div><h3>Laporan dan Informasi</h3><p>Hasil disajikan secara ringkas agar mudah dipahami sebagai informasi pendukung proses screening.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="technology-section section-block">
+  <div class="shell">
+    <div class="section-title centered compact">
+      <span class="kicker">TEKNOLOGI EPSCAN</span>
+      <h2>Mengenali pola penting melalui deep learning.</h2>
+    </div>
+    <div class="technology-grid">
+      <article>
+        <img src="{{ url_for('static', filename='images/pediatric-eeg.png') }}" alt="Perekaman EEG pada anak">
+        <div><strong>EEG</strong><span>Melihat aktivitas listrik otak anak.</span></div>
+      </article>
+      <article>
+        <img src="{{ url_for('static', filename='images/mri-machine.png') }}" alt="Perangkat MRI">
+        <div><strong>MRI</strong><span>Melihat struktur otak anak.</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="architecture-section" id="arsitektur">
+  <div class="architecture-row">
+    <div class="architecture-copy shell-side">
+      <span class="kicker">ARSITEKTUR MRI</span>
+      <h2>ResNet-50 + CBAM</h2>
+      <p>ResNet-50 mengekstraksi fitur spasial dan pola struktural MRI. CBAM memberi perhatian tambahan pada area fitur yang lebih informatif sebelum klasifikasi.</p>
+    </div>
+    <ol class="architecture-list">
+      <li><span>01.</span> Preprocessing</li>
+      <li><span>02.</span> ResNet-50</li>
+      <li><span>03.</span> CBAM</li>
+      <li><span>04.</span> Klasifikasi</li>
+      <li><span>05.</span> Prediksi Model</li>
+    </ol>
+  </div>
+  <div class="architecture-row">
+    <div class="architecture-copy shell-side">
+      <span class="kicker">ARSITEKTUR EEG</span>
+      <h2>STFT + Spectrogram</h2>
+      <p>STFT mengubah sinyal EEG menjadi representasi waktu-frekuensi. Spectrogram kemudian di-resize dan diteruskan ke model klasifikasi pola sinyal.</p>
+    </div>
+    <ol class="architecture-list">
+      <li><span>01.</span> Sinyal EEG</li>
+      <li><span>02.</span> STFT</li>
+      <li><span>03.</span> Spectrogram</li>
+      <li><span>04.</span> Resize 224 x 224</li>
+      <li><span>05.</span> Model Klasifikasi</li>
+      <li><span>06.</span> Prediksi Model</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/guide.js') }}" defer></script>{% endblock %}

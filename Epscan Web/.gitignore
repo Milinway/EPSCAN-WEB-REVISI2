@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.DS_Store
+uploads/*
+!uploads/.gitkeep
+# Keep the placeholder path but avoid accidentally committing research weights.
+ml/weights/*.pth
+!ml/weights/.gitkeep

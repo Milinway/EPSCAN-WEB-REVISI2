@@ -1,0 +1,7 @@
+# Lightweight prototype runtime. Supports MRI + CSV/TXT EEG and prototype inference.
+Flask>=3.1,<4
+Werkzeug>=3.1,<4
+numpy>=2.0,<3
+Pillow>=11.0,<13
+scipy>=1.14,<2
+pytest>=8,<10

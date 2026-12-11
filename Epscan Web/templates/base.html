@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EPSCAN Pediatric System, research prototype untuk analisis pola MRI atau EEG secara terpisah.">
+  <meta name="theme-color" content="#0b2a68">
+  <title>{% block title %}EPSCAN{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header" data-site-header>
+    <div class="shell header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}" aria-label="EPSCAN beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="27"></circle>
+            <path d="M24 17c-7 3-10 9-8 16 1 5 5 9 10 10"></path>
+            <path d="M40 17c7 3 10 9 8 16-1 5-5 9-10 10"></path>
+            <path d="M31 16v32M24 24c4 1 5 4 7 7M40 24c-4 1-5 4-7 7M23 38c4-1 6-4 8-7M41 38c-4-1-6-4-8-7"></path>
+            <path class="brand-wave" d="M10 35h8l3-7 5 14 5-21 6 24 4-10h13"></path>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>EPSCAN</strong>
+          <small>PEDIATRIC AI ANALYSIS</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+        <span></span><span></span><span></span>
+        <span class="sr-only">Buka navigasi</span>
+      </button>
+
+      <nav class="nav" id="primary-nav" aria-label="Navigasi utama" data-nav>
+        <a class="{{ 'is-active' if request.endpoint == 'main.index' else '' }}" href="{{ url_for('main.index') }}">Beranda</a>
+        <a class="{{ 'is-active' if request.endpoint == 'education.education_page' else '' }}" href="{{ url_for('education.education_page') }}">Edukasi</a>
+        <a class="{{ 'is-active' if request.endpoint == 'main.guide' else '' }}" href="{{ url_for('main.guide') }}">Panduan</a>
+        <a class="nav-cta {{ 'is-active' if request.endpoint == 'examination.examination_page' else '' }}" href="{{ url_for('examination.examination_page') }}">Periksa</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% if standalone_message %}
+      <section class="shell standalone-message">
+        <span class="kicker">EPSCAN</span>
+        <h1>{{ standalone_message }}</h1>
+        <p>Halaman yang dicari tidak tersedia.</p>
+        <a class="button" href="{{ url_for('main.index') }}">Kembali ke Beranda</a>
+      </section>
+    {% else %}
+      {% block content %}{% endblock %}
+    {% endif %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="{{ url_for('main.index') }}">
+          <span class="brand-mark mini" aria-hidden="true">E</span>
+          <span class="brand-copy"><strong>EPSCAN</strong><small>Pediatric System</small></span>
+        </a>
+        <p>Research prototype. Hasil EPSCAN adalah informasi pendukung dan bukan diagnosis medis.</p>
+      </div>
+      <div class="footer-links">
+        <a href="{{ url_for('education.education_page') }}">Edukasi</a>
+        <a href="{{ url_for('main.guide') }}">Panduan</a>
+        <a href="{{ url_for('examination.examination_page') }}">Periksa</a>
+        <a href="{{ url_for('main.api_status') }}">Status Sistem</a>
+      </div>
+      <small>© <span data-current-year></span> EPSCAN</small>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
